@@ -39,7 +39,7 @@ export async function GET(request) {
   const site = (process.env.NEXT_PUBLIC_SITE_URL || `https://${host}`).replace(/\/+$/, '');
   const qrSvg = await QRCode.toString(site + '/cardapio', {
     type: 'svg',
-    margin: 2,
+    margin: 0,
     errorCorrectionLevel: 'M',
     color: { dark: '#000000', light: '#FFFFFF' },
   });
