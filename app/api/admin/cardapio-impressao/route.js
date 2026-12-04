@@ -33,6 +33,8 @@ export async function GET(request) {
   const grupos = await gruposDosPratos(pratos.map((p) => p.id));
 
   const nomeLoja = (await getConfig('nome_loja')) || 'Cozinha Sem Fronteiras';
+  // logo cadastrado no painel; se não houver, usa o arquivo do logo que vai junto com o sistema
+  const logoUrl = (await getConfig('logo_url')) || '/logo-cozinha.jpeg';
   const host = request.headers.get('x-forwarded-host') || request.headers.get('host') || new URL(request.url).host;
   const site = (process.env.NEXT_PUBLIC_SITE_URL || `https://${host}`).replace(/\/+$/, '');
   const qrSvg = await QRCode.toString(site + '/cardapio', {
@@ -49,7 +51,7 @@ export async function GET(request) {
       .map((p) => ({ ...p, nome: acerta(p.nome), peso: comUnidade(p.peso), grupos: grupos[p.id] || [] })),
   }));
 
-  return new Response(montarHtmlCardapio({ categorias: lista, nome: nomeLoja, qrSvg }), {
+  return new Response(montarHtmlCardapio({ categorias: lista, nome: nomeLoja, qrSvg, logoUrl }), {
     headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
   });
 }
