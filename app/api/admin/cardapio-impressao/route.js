@@ -35,7 +35,12 @@ export async function GET(request) {
   const nomeLoja = (await getConfig('nome_loja')) || 'Cozinha Sem Fronteiras';
   const host = request.headers.get('x-forwarded-host') || request.headers.get('host') || new URL(request.url).host;
   const site = (process.env.NEXT_PUBLIC_SITE_URL || `https://${host}`).replace(/\/+$/, '');
-  const qrSvg = await QRCode.toString(site + '/cardapio', { type: 'svg', margin: 0, color: { dark: '#33070A', light: '#0000' } });
+  const qrSvg = await QRCode.toString(site + '/cardapio', {
+    type: 'svg',
+    margin: 2,
+    errorCorrectionLevel: 'M',
+    color: { dark: '#000000', light: '#FFFFFF' },
+  });
 
   const lista = categorias.map((c) => ({
     nome: acerta(c.nome),
