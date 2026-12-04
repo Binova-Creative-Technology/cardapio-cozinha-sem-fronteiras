@@ -1671,6 +1671,16 @@ function AbaCardapio() {
     <>
       <div className="topbar"><h1>Cardápio</h1></div>
       <LinkDoCardapio />
+      <section className="panel rise sem-impressao">
+        <div className="panel-h"><h3>Cardápio para imprimir</h3></div>
+        <p style={{ fontSize: '0.9rem', color: '#666', margin: '0 0 10px' }}>
+          Cardápio em folhas A4, uma categoria por página, com fotos e todos os itens (até os desativados). Na janela
+          que abrir, clique em <strong>Imprimir / Salvar em PDF</strong>.
+        </p>
+        <a className="btn md" href="/api/admin/cardapio-impressao" target="_blank" rel="noreferrer">
+          Abrir cardápio para imprimir
+        </a>
+      </section>
       <section className="panel rise">
         <div className="panel-h"><h3>Fotos</h3></div>
         <p style={{ fontSize: '0.9rem', color: '#666', margin: '0 0 10px' }}>
