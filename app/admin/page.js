@@ -2706,6 +2706,16 @@ function AbaWhatsapp() {
           <section className="panel rise">
             <div className="panel-h"><h3>Últimas mensagens</h3></div>
             {mensagens.length === 0 && <p className="muted" style={{ fontSize: 14 }}>Nenhuma ainda.</p>}
+            {mensagens.some((m) => m.status === 'erro' && String(m.erro || '').startsWith('bad-request')) && (
+              <button
+                className="btn md"
+                type="button"
+                onClick={() => acao({ acao: 'reenviar_todas' }, 'Mensagens com erro voltaram para a fila.')}
+              >
+                <I n="send" s={18} />
+                Tentar de novo todas
+              </button>
+            )}
             {mensagens.map((m) => (
               <div className="msg" key={m.id}>
                 <span style={{ flex: '1 1 160px', minWidth: 0 }}>

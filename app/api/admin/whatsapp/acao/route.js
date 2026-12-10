@@ -31,6 +31,18 @@ export async function POST(request) {
     return Response.json({ ok: true, avisoDesligado: !config.ativo });
   }
 
+  // volta para a fila todas as que falharam no envio (menos as de número sem WhatsApp)
+  if (body?.acao === 'reenviar_todas') {
+    const { error } = await db
+      .from('csf_whatsapp_mensagens')
+      .update({ status: 'pendente', tentativas: 0, erro: null })
+      .eq('status', 'erro')
+      .like('erro', 'bad-request%');
+    if (error) return Response.json({ erro: error.message }, { status: 500 });
+    acordarWorker();
+    return Response.json({ ok: true });
+  }
+
   const id = Number(body?.id);
   if (!Number.isInteger(id)) return Response.json({ erro: 'Dados inválidos.' }, { status: 400 });
 
