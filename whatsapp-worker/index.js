@@ -201,6 +201,7 @@ async function enviarUma() {
       log('Não consegui relatar o resultado:', err.message),
     );
 
+  let passo = 'consultar o número'; // aparece no log quando algo falha
   try {
     const consulta = await sock.onWhatsApp(mensagem.telefone + '@s.whatsapp.net');
     const alvo = Array.isArray(consulta) ? consulta[0] : null;
@@ -220,13 +221,16 @@ async function enviarUma() {
       // presença é só enfeite; segue sem ela
     }
 
+    passo = 'enviar a mensagem';
     await sock.sendMessage(alvo.jid, { text: mensagem.texto });
     enviadasNaHora.push(Date.now());
     log('Mensagem enviada para ' + mensagem.telefone + '.');
     await relatar({ ok: true });
   } catch (err) {
-    log('Falha ao enviar para ' + mensagem.telefone + ':', err.message);
-    await relatar({ ok: false, erro: err.message });
+    log('Falha ao enviar para ' + mensagem.telefone + ' (ao ' + passo + '):', err.message);
+    const onde = String(err.stack || '').split('\n').slice(1, 6).map((l) => l.trim()).join(' | ');
+    log('Detalhe do erro:', 'código=' + (err.data ?? err.output?.statusCode ?? '-'), onde);
+    await relatar({ ok: false, erro: err.message + ' (ao ' + passo + ')' });
   }
   return true;
 }
